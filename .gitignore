@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js / Expo / Vercel
+.next/
+.expo/
+.vercel/
+out/
+build/
+dist/
+coverage/
+
+# Prisma generated client
+nexora-web/src/generated/prisma/
+
+# Environment variables
+.env*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Debug & build logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-debug.log*
+*.tsbuildinfo
+*.log
