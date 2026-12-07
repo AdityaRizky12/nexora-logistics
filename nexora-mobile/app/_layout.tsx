@@ -1,16 +1,20 @@
 import { Stack, useRouter, useSegments } from "expo-router";
+import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Animated, Easing, Image, StyleSheet, Text, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { ToastProvider } from "@/components/toast-banner";
 import { AuthProvider, useAuth } from "@/context/auth-context";
 import { COLORS } from "@/theme/colors";
 
+SplashScreen.preventAutoHideAsync().catch(() => {});
+
 const PROGRESS_TRACK_WIDTH = 140;
 const PROGRESS_BAR_WIDTH = 52;
+const MIN_SPLASH_DURATION_MS = 1600;
 
-function BrandedSplashLoader() {
+function BrandedSplashLoader({ onLayout }: { onLayout: () => void }) {
   const floatAnim = useRef(new Animated.Value(0)).current;
   const barAnim = useRef(new Animated.Value(0)).current;
 
@@ -56,7 +60,7 @@ function BrandedSplashLoader() {
   });
 
   return (
-    <View style={styles.loadingContainer}>
+    <View style={styles.loadingContainer} onLayout={onLayout}>
       <Animated.View
         style={[
           styles.heroWrap,
@@ -91,11 +95,29 @@ function BrandedSplashLoader() {
 
 function RootNavigator() {
   const { token, isLoading } = useAuth();
+  const [minSplashDone, setMinSplashDone] = useState(false);
+  const splashHiddenRef = useRef(false);
   const segments = useSegments();
   const router = useRouter();
 
+  const showSplash = isLoading || !minSplashDone;
+
   useEffect(() => {
-    if (isLoading) return;
+    const timer = setTimeout(() => {
+      setMinSplashDone(true);
+    }, MIN_SPLASH_DURATION_MS);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  const handleSplashLayout = useCallback(() => {
+    if (splashHiddenRef.current) return;
+    splashHiddenRef.current = true;
+    SplashScreen.hideAsync().catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (showSplash) return;
 
     const inAuthGroup = segments[0] === "(auth)";
 
@@ -104,10 +126,10 @@ function RootNavigator() {
     } else if (token && inAuthGroup) {
       router.replace("/(tabs)");
     }
-  }, [isLoading, router, segments, token]);
+  }, [router, segments, showSplash, token]);
 
-  if (isLoading) {
-    return <BrandedSplashLoader />;
+  if (showSplash) {
+    return <BrandedSplashLoader onLayout={handleSplashLayout} />;
   }
 
   return (
