@@ -9,7 +9,7 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-Styled-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 ![Expo](https://img.shields.io/badge/Mobile-Courier_App-000020?style=flat-square&logo=expo&logoColor=white)
 
-> **Live Demo:** `[Update dengan URL Vercel setelah deploy]`  
+>> **Live Demo:** [nexora-logistics-ten.vercel.app](https://nexora-logistics-ten.vercel.app/)  
 > **Repository:** [github.com/AdityaRizky12/nexora-logistics](https://github.com/AdityaRizky12/nexora-logistics)
 
 ---
