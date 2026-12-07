@@ -12,7 +12,7 @@ import type {
   MobileTenantOption,
 } from "@/lib/types";
 
-const DEFAULT_API_URL = "http://192.168.110.173:3000";
+const DEFAULT_API_URL = "https://nexora-logistics-ten.vercel.app";
 
 function resolveApiBaseUrl(): string {
   const envUrl = process.env.EXPO_PUBLIC_API_URL?.trim();
