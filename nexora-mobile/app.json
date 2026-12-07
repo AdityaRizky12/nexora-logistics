@@ -26,9 +26,11 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "permissions": [
-        "android.permission.CAMERA"
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
       ],
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.adityarizky12.nexoramobile"
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -42,6 +44,16 @@
       ],
       "expo-secure-store",
       "expo-router"
-    ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "5219f8a8-8b16-477c-a340-75344b3b2ae7"
+      }
+    }
   }
 }
